@@ -1,0 +1,5 @@
+[
+  {"name":"awaiting first fix","device":{"id":"new","deviceUuid":"NEW","name":"New tracker","status":"ACTIVE","lockSupported":false},"expectedLocation":false,"expectedBattery":null},
+  {"name":"real zeroes","device":{"id":"zero","deviceUuid":"ZERO","name":"Zero coordinates","status":"ACTIVE","lockSupported":false,"latestLocation":{"latitude":0,"longitude":0,"battery":0,"signal":-70,"speed":0,"heading":0,"timestamp":"2026-10-17T10:00:00Z"}},"expectedLocation":true,"expectedBattery":0},
+  {"name":"capable pending command","device":{"id":"command","deviceUuid":"COMMAND","name":"Simulator","status":"ACTIVE","lockSupported":true,"latestCommand":{"id":"0123456789abcdef0123456789abcdef","status":"QUEUED","desiredLocked":true,"expiresAt":"2026-10-17T10:02:00Z"}},"expectedLocation":false,"expectedBattery":null}
+]

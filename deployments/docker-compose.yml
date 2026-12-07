@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgis/postgis:15-3.3
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: simcomtrack
+      POSTGRES_USER: simcomtrack
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U simcomtrack -d simcomtrack']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: ../backend
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:8080:8080'
+      - '127.0.0.1:2354:2354'
+    environment:
+      PORT: '8080'
+      DB_HOST: postgres
+      DB_USER: simcomtrack
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      DB_NAME: simcomtrack
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:?Set MQTT_PASSWORD}
+      MQTT_BROKER: tcp://localhost:2354
+      MQTT_BIND_ADDR: ':2354'
+      MQTT_STORAGE_PATH: /app/data/mqtt
+      ENABLE_HARDWARE_COMMANDS: ${ENABLE_HARDWARE_COMMANDS:-false}
+      LOCATION_RETENTION_DAYS: ${LOCATION_RETENTION_DAYS:-90}
+      AUDIT_RETENTION_DAYS: ${AUDIT_RETENTION_DAYS:-365}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-http://localhost:5173}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM: ${RESEND_FROM:-SIMCOMTRACK <info@example.com>}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_TLS_MODE: ${SMTP_TLS_MODE:-starttls}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      SMS_API_KEY: ${SMS_API_KEY:-}
+      SMS_PARTNER_ID: ${SMS_PARTNER_ID:-}
+      SMS_SENDER_ID: ${SMS_SENDER_ID:-TextSMS}
+    volumes:
+      - mqtt_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  postgres_data:
+  mqtt_data:

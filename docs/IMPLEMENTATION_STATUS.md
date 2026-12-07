@@ -1,0 +1,44 @@
+# Implementation report — 2026-10-17
+
+The backend, React owner/admin workspace and native Flutter app have received the software changes described below. Local checks pass as recorded here. **This is not a 100/100 production certification.** The user confirmed that no physical tracker or Android/iOS devices are available. Hardware operation, real provider delivery, signed native behavior, production capacity and representative-user usability remain explicit acceptance gates.
+
+## Delivered by workstream
+
+| Workstream | Implementation |
+| --- | --- |
+| Security and consistency | Atomic password/OTP/session reset; credential generations reject in-flight stale proofs; phone changes clear verification; global session revocation also invalidates pending proofs; transactional administrator device edits; coherent assignment/status; owner deletion safely detaches devices; repeated assignment preserves ownership history; owner metadata can be deliberately cleared; storage errors are sanitized. |
+| Truthful remote commands | Capability and global feature gates default off; durable database queue, retries, expiry, ownership cancellation, signed correlated requests and authenticated matching acknowledgements; requested and confirmed states remain separate; web/native pending/failure/timeout states; safe Go tracker simulator. |
+| Shared API/data | Seven migrations; one PostgreSQL bulk snapshot query; memory/PostgreSQL parity regressions; ownership-bounded keyset history pagination; 52-operation OpenAPI route inventory with drift checks; shared zero/missing/command fixtures consumed by web and Flutter. The inventory is not an exhaustive generated SDK. |
+| Web navigation and UX | Smaller authentication/forms/history/table/map/control/audit components; URL-backed tab/device navigation, refresh/back support, root and `/track` deployment; labelled mobile navigation; visible sign-out/current-session labels; accessible modal focus cycling; coherent admin forms; history Load more; safe map popup DOM; incremental markers/trail playback and one street-map fallback. |
+| Accessibility and assets | Improved text contrast, focus/skip navigation and touch sizes; axe WCAG A/AA checks on sign-in, owner overview and security; narrow-screen overflow checks; local licensed variable fonts; removed Mapbox and external font requests. No automated accessibility check is claimed to replace a screen-reader/user study. |
+| Flutter | Serialized refresh and credential writes with account-generation checks; explicit retry when session restore is unavailable; account-scoped PIN/biometric preference (opt-in); native administrator people management; command confirmation/status; paginated history; map failure feedback; responsive overview/details/transfer layouts tested with real Roboto at 320/390px and 100/150/200% text. |
+| Operations/transport | Request IDs and redacted structured logs, protected counters, durable metadata audit intents/outcomes, bounded retention, indexed history/expiry scans, encrypted backup/isolated restore scripts, readiness alert probe, nonroot Docker image, HTTPS/CSP and subpath proxy/static routing, private persistent broker volume. Python verifies TLS by default; the C host agent builds with verified OpenSSL transport; MCU plaintext paths fail closed by default pending vendor TLS integration; unsafe substring-based relay handlers are removed. |
+| Regression/release tooling | CI for Go/PostgreSQL/race/vet, web lint/models/build/browser journeys, Flutter analysis/tests, shared route contract, Python/C host sources, ESP32 firmware and container validation. Isolated HTTPS container smoke and backup restore drill are reproducible scripts. |
+
+Google ID tokens are verified locally against cached RSA signing keys, with issuer/audience/expiry/verified-email checks and key-rotation tests. Passwords are never persisted for native auto-login. REST and WebSocket authorization recheck persisted sessions and ownership; browser refresh uses HttpOnly cookies and native refresh credentials use secure storage. Per-device broker identities cannot access other trackers' topics.
+
+## Verification evidence
+
+| Check | Local result |
+| --- | --- |
+| Go | Go 1.27.2; `go test -race ./...` against memory and disposable PostgreSQL; `go vet ./...` pass. Includes stale reset/revocation proofs, atomic ownership/edit behavior, paged history, acknowledged command lifecycle, signed broker delivery/restart, unknown-CA/wrong-host rejection, mock Google rotation, mock SMS failure and concurrent WebSocket isolation. |
+| Dependency security | Patched Go 1.27.2, HTTP/crypto/compression and broker dependencies; npm audit reports zero known vulnerabilities. Go call-graph scan reports zero reachable vulnerabilities. The unused deprecated `golang.org/x/crypto/openpgp` package still triggers a module-level advisory; the app uses bcrypt, never that OpenPGP package. Backups use the separate GnuPG executable. |
+| Concurrency/fault checks | 2,000 concurrent telemetry observations across 20 identities plus delayed replay; failed persistence is rejected; broker reconnect/resubscription verified after restart. The bounded-memory history regression also preserves the newest fix when old replay arrives at capacity. No production soak/capacity claim. |
+| Web | Lint, nine model/contract/session tests, production build and seven Playwright journeys pass. Axe reports no violations for the tested sign-in, owner overview/security and administrator overview/people states. Full map tile failure remains bounded and is explained in the UI. |
+| Flutter | Analyzer reports no issues; 30 tests pass, including shared fixtures, refresh/account concurrency, telemetry absence/zero/replay behavior, login and 18 real-font responsive combinations. |
+| Hardware sources | Python compile and four mocked provisioning/transport/GNSS tests pass. C sources pass strict syntax checks; OpenSSL Linux agent compiles with warnings treated as errors. ESP32-S3 firmware builds successfully (approximately 6% RAM / 10.6% flash); build success does not verify a modem or relay. |
+| Containers/HTTPS | Backend image builds; production Compose and Caddy configuration validate. Isolated nonroot backend/Caddy smoke passes verified local HTTPS, security headers, readiness, root/subpath assets and protected API routing. |
+| Backup/restore | GPG-encrypted PostgreSQL custom dump restored successfully into a new temporary database: seven migrations, 36 users and 24 devices. Drill database removed automatically. Only disposable test data was used. |
+| Development performance | 1,000-device memory snapshot: approximately 1.11ms/op, 1.12MB allocated/op on the local i5-8365U. This does not measure production PostgreSQL, broker intake capacity or mobile battery use. |
+
+The main JavaScript bundle is approximately 278kB before gzip; Leaflet is approximately 153kB in a deferred chunk. Self-hosted font assets are separate. No production deployment, real SMS/Google account, physical hardware action, signed native-device run or independent usability study was performed.
+
+## Remaining acceptance gates and operating limits
+
+- **Hardware:** no available tracker/phones. Verify vendor MCU TLS and secret storage, calibrated telemetry, replay/power recovery, actual relay acknowledgement and signed Android/iOS secure-storage/biometric behavior. Hardware commands remain disabled by default. A simulator acknowledgement proves protocol flow only.
+- **Production/provider:** verify actual DNS/certificate renewal/firewall policy, Google platform client IDs, verified-phone SMS recovery, off-host backup scheduling and actual restore RPO/RTO. The local container smoke uses explicit memory storage and a trusted local CA.
+- **Capacity/usability:** execute the staging fleet load/soak and human usability/screen-reader protocol in [operations](OPERATIONS.md). Automated checks cannot honestly establish 100/100 usability or production availability.
+- **Scope:** one gateway process; no organization tenancy, previous-owner archive UI or horizontal-replica coordination. History is paginated within a 31-day selected range. The legacy wire format still defaults omitted battery to 100, so agents should send a measured battery value when available; missing battery is not a calibrated measurement. Vendor MCU transports remain development-only until TLS is implemented and physically verified.
+- **Audit/monitoring:** protected writes record an intent before execution and an outcome afterwards; a crash can leave an unfinished intent. Metrics are process counters, and the monitoring/backup scripts need operator scheduling and alert delivery. Retention deletes are bounded; monitor purge lag against intake.
+
+See [API contract](API_CONTRACT.md), [deployment](DEPLOYMENT.md), and [operations and manual acceptance](OPERATIONS.md) for exact configuration, command wire format, recovery and release procedures.

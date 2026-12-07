@@ -1,0 +1,53 @@
+import { defineConfig } from "@playwright/test";
+export default defineConfig({
+  testDir: "./tests",
+  timeout: 45000,
+  workers: 1,
+  use: {
+    baseURL: "http://127.0.0.1:15173",
+    headless: true,
+    trace: "retain-on-failure",
+  },
+  webServer: [
+    {
+      command: "python3 ../scripts/test-mail-server.py",
+      url: "http://127.0.0.1:18081/",
+      timeout: 30000,
+    },
+    {
+      command: "go run ./cmd/server",
+      cwd: "../backend",
+      url: "http://127.0.0.1:18080/readyz",
+      timeout: 180000,
+      env: {
+        USE_IN_MEMORY: "true",
+        TRUSTED_PROXY_CIDRS: "127.0.0.1/32",
+        RESEND_API_KEY: "",
+        SMS_API_KEY: "",
+        SMS_PARTNER_ID: "",
+        SMTP_HOST: "localhost",
+        SMTP_PORT: "1465",
+        SMTP_TLS_MODE: "tls",
+        SMTP_FROM: "test@test.invalid",
+        SMTP_USERNAME: "",
+        SMTP_PASSWORD: "",
+        PUBLIC_APP_URL: "http://127.0.0.1:15173",
+        SSL_CERT_FILE: "/tmp/simcomtrack-e2e-mail/ca.pem",
+        PORT: "18080",
+        MQTT_BIND_ADDR: "127.0.0.1:12354",
+        MQTT_BROKER: "tcp://127.0.0.1:12354",
+        ENABLE_HARDWARE_COMMANDS: "true",
+        MQTT_PASSWORD: "test-only-mqtt-password-not-for-production",
+        ADMIN_EMAIL: "admin@test.invalid",
+        ADMIN_PASSWORD: "Test-admin-password-2026",
+        CORS_ALLOWED_ORIGINS: "http://127.0.0.1:15173,http://localhost:5173",
+      },
+    },
+    {
+      command: "npm run dev -- --host 127.0.0.1 --port 15173 --strictPort",
+      env: { API_PROXY_TARGET: "http://127.0.0.1:18080" },
+      url: "http://127.0.0.1:15173",
+      timeout: 30000,
+    },
+  ],
+});

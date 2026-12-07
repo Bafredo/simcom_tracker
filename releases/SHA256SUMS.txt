@@ -1,0 +1,3 @@
+dde206977c2ce58bf5c637a4c75af9b3a6368f82eb5e7fcf5d401ec974a76481  simcomtrack-v1.0.0-arm64-v8a-release.apk
+34c4caa03c143193f2cf3f8140c6c38f5af693a2f29ec951fd2e897a53d8e890  simcomtrack-v1.0.0-armeabi-v7a-release.apk
+70dd37f3650491cc16b4db6d37b7b5f2280abffc9bbf21ad9b09f4b5c4524f66  simcomtrack-v1.0.0-x86_64-release.apk

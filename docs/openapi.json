@@ -1,0 +1,2268 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SIMCOMTRACK API",
+    "version": "1.2.0",
+    "description": "Route inventory and shared tracking schemas. Read API_CONTRACT.md for authentication, ownership, command and compatibility details."
+  },
+  "paths": {
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "post_api_v1_auth_register",
+        "summary": "POST /api/v1/auth/register",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "201": {
+            "description": "Account created, activation email delivered; email and requiresActivation returned. No session issued."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "post_api_v1_auth_login",
+        "summary": "POST /api/v1/auth/login",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/mfa/verify": {
+      "post": {
+        "operationId": "post_api_v1_auth_mfa_verify",
+        "summary": "POST /api/v1/auth/mfa/verify",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/mfa/resend": {
+      "post": {
+        "operationId": "post_api_v1_auth_mfa_resend",
+        "summary": "POST /api/v1/auth/mfa/resend",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/google": {
+      "post": {
+        "operationId": "post_api_v1_auth_google",
+        "summary": "POST /api/v1/auth/google",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/password/forgot": {
+      "post": {
+        "operationId": "post_api_v1_auth_password_forgot",
+        "summary": "POST /api/v1/auth/password/forgot",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/password/reset": {
+      "post": {
+        "operationId": "post_api_v1_auth_password_reset",
+        "summary": "POST /api/v1/auth/password/reset",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/pin/setup": {
+      "post": {
+        "operationId": "post_api_v1_auth_pin_setup",
+        "summary": "POST /api/v1/auth/pin/setup",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/pin/verify": {
+      "post": {
+        "operationId": "post_api_v1_auth_pin_verify",
+        "summary": "POST /api/v1/auth/pin/verify",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/telemetry/ingest": {
+      "post": {
+        "operationId": "post_api_v1_telemetry_ingest",
+        "summary": "POST /api/v1/telemetry/ingest",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/telemetry/ack": {
+      "post": {
+        "operationId": "post_api_v1_telemetry_ack",
+        "summary": "POST /api/v1/telemetry/ack",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandAck"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trackers/{id}/commands": {
+      "get": {
+        "operationId": "get_api_v1_trackers__id__commands",
+        "summary": "GET /api/v1/trackers/{id}/commands",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_api_v1_trackers__id__commands",
+        "summary": "POST /api/v1/trackers/{id}/commands",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "202": {
+            "description": "Request queued; hardware confirmation pending"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/devices/{id}/capabilities": {
+      "put": {
+        "operationId": "put_api_v1_admin_devices__id__capabilities",
+        "summary": "PUT /api/v1/admin/devices/{id}/capabilities",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/metrics": {
+      "get": {
+        "operationId": "get_api_v1_admin_metrics",
+        "summary": "GET /api/v1/admin/metrics",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/audit": {
+      "get": {
+        "operationId": "get_api_v1_admin_audit",
+        "summary": "GET /api/v1/admin/audit",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "get_api_v1_auth_me",
+        "summary": "GET /api/v1/auth/me",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/users": {
+      "get": {
+        "operationId": "get_api_v1_users",
+        "summary": "GET /api/v1/users",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/devices": {
+      "post": {
+        "operationId": "post_api_v1_admin_devices",
+        "summary": "POST /api/v1/admin/devices",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "201": {
+            "description": "Created"
+          }
+        }
+      },
+      "get": {
+        "operationId": "get_api_v1_admin_devices",
+        "summary": "GET /api/v1/admin/devices",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/devices/{id}/assign": {
+      "post": {
+        "operationId": "post_api_v1_admin_devices__id__assign",
+        "summary": "POST /api/v1/admin/devices/{id}/assign",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/devices/{id}/unassign": {
+      "post": {
+        "operationId": "post_api_v1_admin_devices__id__unassign",
+        "summary": "POST /api/v1/admin/devices/{id}/unassign",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/devices/{id}": {
+      "put": {
+        "operationId": "put_api_v1_admin_devices__id_",
+        "summary": "PUT /api/v1/admin/devices/{id}",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "delete_api_v1_admin_devices__id_",
+        "summary": "DELETE /api/v1/admin/devices/{id}",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/devices/{id}/lock": {
+      "post": {
+        "operationId": "post_api_v1_admin_devices__id__lock",
+        "summary": "POST /api/v1/admin/devices/{id}/lock",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "202": {
+            "description": "Request queued; hardware confirmation pending"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/devices/{id}/history": {
+      "delete": {
+        "operationId": "delete_api_v1_admin_devices__id__history",
+        "summary": "DELETE /api/v1/admin/devices/{id}/history",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users": {
+      "post": {
+        "operationId": "post_api_v1_admin_users",
+        "summary": "POST /api/v1/admin/users",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users/{id}": {
+      "put": {
+        "operationId": "put_api_v1_admin_users__id_",
+        "summary": "PUT /api/v1/admin/users/{id}",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "delete_api_v1_admin_users__id_",
+        "summary": "DELETE /api/v1/admin/users/{id}",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users/{id}/password": {
+      "post": {
+        "operationId": "post_api_v1_admin_users__id__password",
+        "summary": "POST /api/v1/admin/users/{id}/password",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users/{id}/sessions/revoke": {
+      "post": {
+        "operationId": "post_api_v1_admin_users__id__sessions_revoke",
+        "summary": "POST /api/v1/admin/users/{id}/sessions/revoke",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/trackers": {
+      "get": {
+        "operationId": "get_api_v1_trackers",
+        "summary": "GET /api/v1/trackers",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post_api_v1_trackers",
+        "summary": "POST /api/v1/trackers",
+        "description": "Administrator-only legacy enrollment alias. See API_CONTRACT.md.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/v1/trackers/{id}": {
+      "put": {
+        "operationId": "put_api_v1_trackers__id_",
+        "summary": "PUT /api/v1/trackers/{id}",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "delete_api_v1_trackers__id_",
+        "summary": "DELETE /api/v1/trackers/{id}",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/trackers/{id}/history": {
+      "get": {
+        "operationId": "get_api_v1_trackers__id__history",
+        "summary": "GET /api/v1/trackers/{id}/history",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 1000
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 256
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/trackers/bind": {
+      "post": {
+        "operationId": "post_api_v1_trackers_bind",
+        "summary": "POST /api/v1/trackers/bind",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/trackers/{id}/bind": {
+      "post": {
+        "operationId": "post_api_v1_trackers__id__bind",
+        "summary": "POST /api/v1/trackers/{id}/bind",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/trackers/{id}/unbind": {
+      "post": {
+        "operationId": "post_api_v1_trackers__id__unbind",
+        "summary": "POST /api/v1/trackers/{id}/unbind",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/trackers/claim": {
+      "post": {
+        "operationId": "post_api_v1_trackers_claim",
+        "summary": "POST /api/v1/trackers/claim",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/trackers/{id}/transfer": {
+      "post": {
+        "operationId": "post_api_v1_trackers__id__transfer",
+        "summary": "POST /api/v1/trackers/{id}/transfer",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "delete_api_v1_trackers__id__transfer",
+        "summary": "DELETE /api/v1/trackers/{id}/transfer",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/trackers/{id}/release": {
+      "post": {
+        "operationId": "post_api_v1_trackers__id__release",
+        "summary": "POST /api/v1/trackers/{id}/release",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "post_api_v1_auth_refresh",
+        "summary": "POST /api/v1/auth/refresh",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "post_api_v1_auth_logout",
+        "summary": "POST /api/v1/auth/logout",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/sessions": {
+      "get": {
+        "operationId": "get_api_v1_auth_sessions",
+        "summary": "GET /api/v1/auth/sessions",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/sessions/{id}": {
+      "delete": {
+        "operationId": "delete_api_v1_auth_sessions__id_",
+        "summary": "DELETE /api/v1/auth/sessions/{id}",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/ws-ticket": {
+      "post": {
+        "operationId": "post_api_v1_auth_ws_ticket",
+        "summary": "POST /api/v1/auth/ws-ticket",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/devices/{id}/pairing": {
+      "post": {
+        "operationId": "post_api_v1_admin_devices__id__pairing",
+        "summary": "POST /api/v1/admin/devices/{id}/pairing",
+        "description": "Administrator role required. See API_CONTRACT.md for lifecycle semantics.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/ws": {
+      "get": {
+        "operationId": "get_ws",
+        "summary": "GET /ws",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "operationId": "get_readyz",
+        "summary": "GET /readyz",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "get_healthz",
+        "summary": "GET /healthz",
+        "description": "See API_CONTRACT.md for lifecycle semantics.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operation completed; enrollment returns 201 and queued commands return 202."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required or invalid device credential"
+          },
+          "403": {
+            "description": "Not authorized"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          }
+        }
+      }
+    },
+    "/activate": {
+      "get": {
+        "operationId": "get_activate",
+        "summary": "Show a confirmation page without consuming the token.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Show a confirmation page without consuming the token."
+          },
+          "400": {
+            "description": "Invalid request; no activation changes committed"
+          },
+          "401": {
+            "description": "Invalid, expired, exhausted, stale or consumed proof"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Delivery or storage unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post_activate",
+        "summary": "Confirm a one-use activation link.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Confirm a one-use activation link."
+          },
+          "400": {
+            "description": "Invalid request; no activation changes committed"
+          },
+          "401": {
+            "description": "Invalid, expired, exhausted, stale or consumed proof"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Delivery or storage unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/activate": {
+      "get": {
+        "operationId": "get_api_v1_auth_activate",
+        "summary": "Show a confirmation page without consuming the token.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Show a confirmation page without consuming the token."
+          },
+          "400": {
+            "description": "Invalid request; no activation changes committed"
+          },
+          "401": {
+            "description": "Invalid, expired, exhausted, stale or consumed proof"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Delivery or storage unavailable"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post_api_v1_auth_activate",
+        "summary": "Activate using a bearer token or email plus six-digit code; optionally set a password atomically.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Activate using a bearer token or email plus six-digit code; optionally set a password atomically."
+          },
+          "400": {
+            "description": "Invalid request; no activation changes committed"
+          },
+          "401": {
+            "description": "Invalid, expired, exhausted, stale or consumed proof"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Delivery or storage unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "token": {
+                    "type": "string",
+                    "minLength": 32
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[0-9]{6}$"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 72
+                  }
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "token"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "email",
+                      "code"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/resend-activation": {
+      "post": {
+        "operationId": "post_api_v1_auth_resend-activation",
+        "summary": "Send a new activation challenge for a pending account; suspended accounts are excluded.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Send a new activation challenge for a pending account; suspended accounts are excluded."
+          },
+          "400": {
+            "description": "Invalid request; no activation changes committed"
+          },
+          "401": {
+            "description": "Invalid, expired, exhausted, stale or consumed proof"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Delivery or storage unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                },
+                "required": [
+                  "email"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "CommandRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "locked"
+        ],
+        "properties": {
+          "locked": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CommandAck": {
+        "type": "object",
+        "required": [
+          "deviceId",
+          "secret",
+          "commandId",
+          "status"
+        ],
+        "properties": {
+          "deviceId": {
+            "type": "string"
+          },
+          "secret": {
+            "type": "string",
+            "writeOnly": true
+          },
+          "commandId": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 32
+          },
+          "status": {
+            "enum": [
+              "SUCCEEDED",
+              "FAILED"
+            ]
+          },
+          "locked": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DeviceCommand": {
+        "type": "object",
+        "required": [
+          "id",
+          "deviceId",
+          "desiredLocked",
+          "status",
+          "expiresAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "deviceId": {
+            "type": "string"
+          },
+          "desiredLocked": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "QUEUED",
+              "SENT",
+              "SUCCEEDED",
+              "FAILED",
+              "EXPIRED",
+              "CANCELLED"
+            ]
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Location": {
+        "type": "object",
+        "required": [
+          "latitude",
+          "longitude",
+          "timestamp"
+        ],
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "battery": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "signal": {
+            "type": "integer",
+            "minimum": -150,
+            "maximum": 0
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "HistoryPage": {
+        "type": "object",
+        "required": [
+          "history",
+          "count",
+          "truncated"
+        ],
+        "properties": {
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Location"
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "nextCursor": {
+            "type": "string"
+          }
+        }
+      },
+      "DeviceSnapshot": {
+        "type": "object",
+        "required": [
+          "id",
+          "deviceUuid",
+          "name",
+          "lockSupported"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "deviceUuid": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latestLocation": {
+            "$ref": "#/components/schemas/Location"
+          },
+          "lastSeenAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lockSupported": {
+            "type": "boolean"
+          },
+          "latestCommand": {
+            "$ref": "#/components/schemas/DeviceCommand"
+          }
+        }
+      }
+    }
+  }
+}

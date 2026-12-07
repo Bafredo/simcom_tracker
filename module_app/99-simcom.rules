@@ -1,0 +1,5 @@
+# Udev rules for SIMCom SIM7670G (Qualcomm QCX216 VID:05c6 PID:9330)
+# Automatically grants read/write permissions to dialout group and triggers auto-start
+
+SUBSYSTEM=="tty", ATTRS{idVendor}=="05c6", ATTRS{idProduct}=="9330", MODE="0666", GROUP="dialout", SYMLINK+="simcom_modem"
+ACTION=="add", SUBSYSTEM=="tty", ATTRS{idVendor}=="05c6", ATTRS{idProduct}=="9330", ENV{SYSTEMD_WANTS}="simcomtrack.service"

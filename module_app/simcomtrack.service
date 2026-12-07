@@ -1,0 +1,19 @@
+[Unit]
+Description=SimComTrack Telematics Agent for SIM7670G
+After=network.target dev-ttyACM0.device
+Wants=dev-ttyACM0.device
+
+[Service]
+Type=simple
+User=fred
+ExecStart=/usr/local/bin/simcomtrack_agent --port /dev/ttyACM0 --host 20.74.242.202 --port-mqtt 2354 --interval 5
+Restart=always
+RestartSec=3s
+KillMode=process
+
+# Sandboxing & Security
+ProtectSystem=full
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,30 @@
+# Build & Compilation Artifacts
+backend/server
+firmware/.pio/
+lolin32_tracker/.pio/
+firmware/.vscode/
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/build/
+mobile/android/build/
+.gradle/
+mobile/.pub-cache/
+mobile/.pub/
+
+# IDE & System Files
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Environment Files
+*.env
+
+admin_web/dist/
+admin_web/test-results/
+admin_web/playwright-report/
+.env
+
+__pycache__/
+*.pyc
